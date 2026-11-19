@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>My To-Do List</title>
+</head>
+<body>
+
+<h1>My To-Do List</h1>
+
+<p>Welcome, {{ user.username }}!</p>
+
+<a href="{% url 'task_create' %}">
+    + Add New Task
+</a>
+
+<h2>My Tasks</h2>
+
+{% for task in tasks %}
+    <div>
+        <h3>
+    {% if task.completed %}
+        <del>{{ task.title }}</del>
+    {% else %}
+        {{ task.title }}
+    {% endif %}
+</h3>
+        <p>{{ task.description }}</p>
+
+        <a href="{% url 'task_update' task.pk %}">
+            Edit
+        </a>
+
+        <a href="{% url 'task_delete' task.pk %}">
+            Delete
+        </a>
+
+        <form method="post"
+              action="{% url 'task_toggle' task.pk %}">
+            {% csrf_token %}
+
+            <button type="submit">
+                {% if task.completed %}
+                    Mark Pending
+                {% else %}
+                    Mark Complete
+                {% endif %}
+            </button>
+        </form>
+    </div>
+    <hr>
+{% empty %}
+    <p>No tasks yet.</p>
+{% endfor %}
+
+<form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
+
+</body>
+</html>
