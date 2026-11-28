@@ -182,3 +182,15 @@ textarea {
 .task h3, .task p {
     overflow-wrap: anywhere;
 }
+
+.btn-outline {
+    background: transparent;
+    color: #4f46e5;
+    border: 1px solid #4f46e5;
+}
+
+.btn-outline:hover {
+    background: #eef2ff;
+    opacity: 1;
+    transition: 0.2s ease;
+}

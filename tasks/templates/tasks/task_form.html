@@ -18,12 +18,15 @@
         {% csrf_token %}
         {{ form.as_p }}
 
-        <button type="submit">Save Task</button>
-    </form>
+        <div class="actions">
+            <button type="submit">Save Task</button>
 
-    <p>
-        <a href="{% url 'task_list' %}">← Back to My Tasks</a>
-    </p>
+            <a class="btn btn-outline"
+               href="{% url 'task_list' %}">
+                ← Back to My Tasks
+            </a>
+        </div>
+    </form>
 
 </div>
 
