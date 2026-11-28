@@ -1,21 +1,36 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Delete Task</title>
+    <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
 </head>
 <body>
 
-<h1>Delete Task</h1>
+<div class="container auth-container">
 
-<p>Are you sure you want to delete "{{ task.title }}"?</p>
+    <h1>Delete Task</h1>
 
-<form method="post">
-    {% csrf_token %}
+    <p>Are you sure you want to delete "{{ task.title }}"?</p>
 
-    <button type="submit">Yes, Delete</button>
-</form>
+    <p class="welcome">This action cannot be undone.</p>
 
-<a href="{% url 'task_list' %}">Cancel</a>
+    <form method="post">
+        {% csrf_token %}
+
+        <button class="btn-delete" type="submit">
+            Yes, Delete
+        </button>
+
+        <a class="btn btn-pending" href="{% url 'task_list' %}">
+            Cancel
+        </a>
+    </form>
+
+</div>
 
 </body>
 </html>

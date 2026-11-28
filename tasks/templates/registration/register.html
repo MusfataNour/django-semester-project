@@ -1,22 +1,33 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Register</title>
+    <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
 </head>
 <body>
 
-<h1>Create an Account</h1>
+<div class="container auth-container">
 
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
+    <h1>Create an Account</h1>
+    <p class="welcome">Start organizing your daily tasks.</p>
 
-    <button type="submit">Register</button>
-</form>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
 
-<p>Already have an account?
-    <a href="{% url 'login' %}">Login here</a>
-</p>
+        <button type="submit">Register</button>
+    </form>
+
+    <p>
+        Already have an account?
+        <a href="{% url 'login' %}">Login here</a>
+    </p>
+
+</div>
 
 </body>
 </html>

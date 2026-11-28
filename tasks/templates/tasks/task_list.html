@@ -1,61 +1,90 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My To-Do List</title>
+
+    <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
 </head>
 <body>
 
-<h1>My To-Do List</h1>
+<div class="container">
 
-<p>Welcome, {{ user.username }}!</p>
+    <h1>My To-Do List</h1>
 
-<a href="{% url 'task_create' %}">
-    + Add New Task
-</a>
+    <p class="welcome">
+        Welcome, {{ user.username }}!
+    </p>
 
-<h2>My Tasks</h2>
+    <a class="btn" href="{% url 'task_create' %}">
+        + Add New Task
+    </a>
 
-{% for task in tasks %}
-    <div>
-        <h3>
-    {% if task.completed %}
-        <del>{{ task.title }}</del>
-    {% else %}
-        {{ task.title }}
-    {% endif %}
-</h3>
-        <p>{{ task.description }}</p>
+    <h2>My Tasks</h2>
 
-        <a href="{% url 'task_update' task.pk %}">
-            Edit
-        </a>
+    {% for task in tasks %}
 
-        <a href="{% url 'task_delete' task.pk %}">
-            Delete
-        </a>
+        <div class="task {% if task.completed %}completed{% endif %}">
 
-        <form method="post"
-              action="{% url 'task_toggle' task.pk %}">
-            {% csrf_token %}
-
-            <button type="submit">
+            <p class="status">
                 {% if task.completed %}
-                    Mark Pending
+                    ✓ Completed
                 {% else %}
-                    Mark Complete
+                    ● Pending
                 {% endif %}
-            </button>
-        </form>
-    </div>
-    <hr>
-{% empty %}
-    <p>No tasks yet.</p>
-{% endfor %}
+            </p>
 
-<form method="post" action="{% url 'logout' %}">
-    {% csrf_token %}
-    <button type="submit">Logout</button>
-</form>
+            <h3>{{ task.title }}</h3>
+
+            <p>{{ task.description }}</p>
+
+            <div class="actions">
+
+                <a class="btn btn-edit"
+                   href="{% url 'task_update' task.pk %}">
+                    Edit
+                </a>
+
+                <a class="btn btn-delete"
+                   href="{% url 'task_delete' task.pk %}">
+                    Delete
+                </a>
+
+                <form method="post"
+                      action="{% url 'task_toggle' task.pk %}">
+
+                    {% csrf_token %}
+
+                    {% if task.completed %}
+                        <button class="btn-pending" type="submit">
+                            Mark Pending
+                        </button>
+                    {% else %}
+                        <button class="btn-complete" type="submit">
+                            Mark Complete
+                        </button>
+                    {% endif %}
+
+                </form>
+
+            </div>
+        </div>
+
+    {% empty %}
+        <p>No tasks yet. Add your first task!</p>
+    {% endfor %}
+
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button class="btn-logout" type="submit">
+            Logout
+        </button>
+    </form>
+
+</div>
 
 </body>
 </html>

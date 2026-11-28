@@ -1,23 +1,31 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Task Form</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ heading }}</title>
+    <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
 </head>
 <body>
 
-<h1>{{ heading }}</h1>
+<div class="container">
 
-<form method="post">
-    {% csrf_token %}
+    <h1>{{ heading }}</h1>
 
-    {{ form.as_p }}
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
 
-    <button type="submit">Save Task</button>
-</form>
+        <button type="submit">Save Task</button>
+    </form>
 
-<p>
-    <a href="{% url 'task_list' %}">Back to My Tasks</a>
-</p>
+    <p>
+        <a href="{% url 'task_list' %}">← Back to My Tasks</a>
+    </p>
+
+</div>
 
 </body>
 </html>
